@@ -11,6 +11,7 @@ import {
 import '../css/Panel.css';
 import PortalChatbot from '../components/PortalChatbot';
 import ProfileSettings from '../components/ProfileSettings';
+import PanelSidebar from '../components/PanelSidebar';
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -34,7 +35,7 @@ const AdminDashboard = () => {
     }
 
     if (isDemoAdminToken(token)) {
-      const saved = loadDemoState('medportal_demo_admin_v1', DEMO_ADMIN_DATA);
+      const saved = loadDemoState('medportal_demo_admin_v2', DEMO_ADMIN_DATA);
       setIsDemo(true);
       setAdminProfile(saved.admin || DEMO_ADMIN_DATA.admin);
       setStats(saved.stats || DEMO_ADMIN_DATA.stats);
@@ -109,7 +110,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     if (!isDemo || doctors.length === 0) return;
-    saveDemoState('medportal_demo_admin_v1', {
+    saveDemoState('medportal_demo_admin_v2', {
       admin: adminProfile,
       stats,
       doctors,
@@ -143,40 +144,20 @@ const AdminDashboard = () => {
 
   return (
     <div className="panel-layout">
-      <aside className={`panel-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-brand">
-          <img src="/medportal-logo.png" alt="MedPortal" className="sidebar-logo-img" />
-        </div>
-
-        <nav className="sidebar-nav">
-          <button className={`sidebar-item ${activeTab === 'overview' ? 'active' : ''}`} onClick={() => switchTab('overview')}>
-            <span className="sidebar-item-left">Overview</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'verification' ? 'active' : ''}`} onClick={() => switchTab('verification')}>
-            <span className="sidebar-item-left">Doctor Verification</span>
-            <span className="sidebar-badge amber">{doctors.filter((d) => d.status === 'pending').length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'patients' ? 'active' : ''}`} onClick={() => switchTab('patients')}>
-            <span className="sidebar-item-left">Patients</span>
-            <span className="sidebar-badge blue">{totalPatientsCount}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'appointments' ? 'active' : ''}`} onClick={() => switchTab('appointments')}>
-            <span className="sidebar-item-left">Appointments</span>
-            <span className="sidebar-badge green">{totalAppointmentsCount}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'audit' ? 'active' : ''}`} onClick={() => switchTab('audit')}>
-            <span className="sidebar-item-left">Audit Logs</span>
-            <span className="sidebar-badge blue">{auditLogs.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'settings' ? 'active' : ''}`} onClick={() => switchTab('settings')}>
-            <span className="sidebar-item-left">Profile Settings</span>
-          </button>
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
-        </div>
-      </aside>
+      <PanelSidebar
+        activeTab={activeTab}
+        onSelectTab={switchTab}
+        onLogout={handleLogout}
+        sidebarOpen={sidebarOpen}
+        items={[
+          { id: 'overview', label: 'Overview', icon: 'overview' },
+          { id: 'verification', label: 'Doctor Verification', icon: 'verification', badge: doctors.filter((d) => d.status === 'pending').length, badgeTone: 'amber' },
+          { id: 'patients', label: 'Patients', icon: 'patients', badge: totalPatientsCount, badgeTone: 'blue' },
+          { id: 'appointments', label: 'Appointments', icon: 'appointments', badge: totalAppointmentsCount, badgeTone: 'green' },
+          { id: 'audit', label: 'Audit Logs', icon: 'audit', badge: auditLogs.length, badgeTone: 'blue' },
+          { id: 'settings', label: 'Profile Settings', icon: 'settings' },
+        ]}
+      />
 
       <main className="panel-main">
         <div className="panel-mobile-bar">

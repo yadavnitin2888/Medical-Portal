@@ -12,6 +12,7 @@ import '../css/Doctor/DoctorDetails.css';
 import '../css/Panel.css';
 import PortalChatbot from '../components/PortalChatbot';
 import ProfileSettings from '../components/ProfileSettings';
+import PanelSidebar from '../components/PanelSidebar';
 
 const DoctorDetails = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -48,7 +49,7 @@ const DoctorDetails = () => {
     }
 
     if (isDemoDoctorToken(token)) {
-      const saved = loadDemoState('medportal_demo_doctor_v1', DEMO_DOCTOR_DATA);
+      const saved = loadDemoState('medportal_demo_doctor_v2', DEMO_DOCTOR_DATA);
       setIsDemo(true);
       setDoctor(saved.doctor);
       setAvailablePatients(saved.availablePatients);
@@ -94,7 +95,7 @@ const DoctorDetails = () => {
 
   useEffect(() => {
     if (!isDemo || !doctor) return;
-    saveDemoState('medportal_demo_doctor_v1', {
+    saveDemoState('medportal_demo_doctor_v2', {
       doctor,
       availablePatients,
       myPatients,
@@ -107,7 +108,7 @@ const DoctorDetails = () => {
 
   const handleSaveChanges = () => {
     if (isDemo && doctor) {
-      saveDemoState('medportal_demo_doctor_v1', {
+      saveDemoState('medportal_demo_doctor_v2', {
         doctor,
         availablePatients,
         myPatients,
@@ -121,7 +122,7 @@ const DoctorDetails = () => {
   };
 
   const handleResetDemo = () => {
-    localStorage.removeItem('medportal_demo_doctor_v1');
+    localStorage.removeItem('medportal_demo_doctor_v2');
     setDoctor(DEMO_DOCTOR_DATA.doctor);
     setAvailablePatients(DEMO_DOCTOR_DATA.availablePatients);
     setMyPatients(DEMO_DOCTOR_DATA.myPatients);
@@ -376,44 +377,21 @@ const DoctorDetails = () => {
 
   return (
     <div className="panel-layout">
-      <aside className={`panel-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-brand">
-          <img src="/medportal-logo.png" alt="MedPortal" className="sidebar-logo-img" />
-        </div>
-
-        <nav className="sidebar-nav">
-          <button className={`sidebar-item ${activeTab === 'dashboard' ? 'active' : ''}`} onClick={() => switchTab('dashboard')}>
-            <span className="sidebar-item-left">Dashboard</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'patients' ? 'active' : ''}`} onClick={() => switchTab('patients')}>
-            <span className="sidebar-item-left">Patients</span>
-            <span className="sidebar-badge blue">{myPatients.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'appointments' ? 'active' : ''}`} onClick={() => switchTab('appointments')}>
-            <span className="sidebar-item-left">Appointments</span>
-            <span className="sidebar-badge amber">{appointments.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'reports' ? 'active' : ''}`} onClick={() => switchTab('reports')}>
-            <span className="sidebar-item-left">Reports (PDFs)</span>
-            <span className="sidebar-badge green">{pdfs.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'prescriptions' ? 'active' : ''}`} onClick={() => switchTab('prescriptions')}>
-            <span className="sidebar-item-left">Write Rx</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'vitals' ? 'active' : ''}`} onClick={() => switchTab('vitals')}>
-            <span className="sidebar-item-left">Vitals Monitor</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'settings' ? 'active' : ''}`} onClick={() => switchTab('settings')}>
-            <span className="sidebar-item-left">Profile Settings</span>
-          </button>
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="sidebar-logout" onClick={handleLogout}>
-            Logout
-          </button>
-        </div>
-      </aside>
+      <PanelSidebar
+        activeTab={activeTab}
+        onSelectTab={switchTab}
+        onLogout={handleLogout}
+        sidebarOpen={sidebarOpen}
+        items={[
+          { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+          { id: 'patients', label: 'Patients', icon: 'patients', badge: myPatients.length, badgeTone: 'blue' },
+          { id: 'appointments', label: 'Appointments', icon: 'appointments', badge: appointments.length, badgeTone: 'amber' },
+          { id: 'reports', label: 'Reports (PDFs)', icon: 'reports', badge: pdfs.length, badgeTone: 'green' },
+          { id: 'prescriptions', label: 'Write Rx', icon: 'prescriptions' },
+          { id: 'vitals', label: 'Vitals Monitor', icon: 'vitals' },
+          { id: 'settings', label: 'Profile Settings', icon: 'settings' },
+        ]}
+      />
 
       <main className="panel-main">
         <div className="panel-mobile-bar">

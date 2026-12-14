@@ -12,6 +12,7 @@ import '../css/Patient/PatientDetails.css';
 import '../css/Panel.css';
 import PortalChatbot from '../components/PortalChatbot';
 import ProfileSettings from '../components/ProfileSettings';
+import PanelSidebar from '../components/PanelSidebar';
 
 const PatientDetails = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -37,7 +38,7 @@ const PatientDetails = () => {
     }
 
     if (isDemoPatientToken(token)) {
-      const saved = loadDemoState('medportal_demo_patient_v1', DEMO_PATIENT_DATA);
+      const saved = loadDemoState('medportal_demo_patient_v2', DEMO_PATIENT_DATA);
       setIsDemo(true);
       setPatient(saved.patient);
       setDoctors(saved.doctors);
@@ -78,7 +79,7 @@ const PatientDetails = () => {
 
   useEffect(() => {
     if (!isDemo || !patient) return;
-    saveDemoState('medportal_demo_patient_v1', {
+    saveDemoState('medportal_demo_patient_v2', {
       patient,
       doctors,
       pdfs,
@@ -170,42 +171,21 @@ const PatientDetails = () => {
 
   return (
     <div className="panel-layout">
-      <aside className={`panel-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-brand">
-          <img src="/medportal-logo.png" alt="MedPortal" className="sidebar-logo-img" />
-        </div>
-
-        <nav className="sidebar-nav">
-          <button className={`sidebar-item ${activeTab === 'dashboard' ? 'active' : ''}`} onClick={() => switchTab('dashboard')}>
-            <span className="sidebar-item-left">Dashboard</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'doctors' ? 'active' : ''}`} onClick={() => switchTab('doctors')}>
-            <span className="sidebar-item-left">Care Team</span>
-            <span className="sidebar-badge blue">{doctors.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'appointments' ? 'active' : ''}`} onClick={() => switchTab('appointments')}>
-            <span className="sidebar-item-left">Appointments</span>
-            <span className="sidebar-badge amber">{appointments.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'prescriptions' ? 'active' : ''}`} onClick={() => switchTab('prescriptions')}>
-            <span className="sidebar-item-left">Prescriptions</span>
-            <span className="sidebar-badge green">{prescriptions.length}</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'reports' ? 'active' : ''}`} onClick={() => switchTab('reports')}>
-            <span className="sidebar-item-left">Medical Reports</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'vitals' ? 'active' : ''}`} onClick={() => switchTab('vitals')}>
-            <span className="sidebar-item-left">Health Vitals</span>
-          </button>
-          <button className={`sidebar-item ${activeTab === 'settings' ? 'active' : ''}`} onClick={() => switchTab('settings')}>
-            <span className="sidebar-item-left">Profile Settings</span>
-          </button>
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
-        </div>
-      </aside>
+      <PanelSidebar
+        activeTab={activeTab}
+        onSelectTab={switchTab}
+        onLogout={handleLogout}
+        sidebarOpen={sidebarOpen}
+        items={[
+          { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+          { id: 'doctors', label: 'Care Team', icon: 'doctors', badge: doctors.length, badgeTone: 'blue' },
+          { id: 'appointments', label: 'Appointments', icon: 'appointments', badge: appointments.length, badgeTone: 'amber' },
+          { id: 'prescriptions', label: 'Prescriptions', icon: 'prescriptions', badge: prescriptions.length, badgeTone: 'green' },
+          { id: 'reports', label: 'Medical Reports', icon: 'reports', badge: pdfs.length, badgeTone: 'blue' },
+          { id: 'vitals', label: 'Health Vitals', icon: 'vitals' },
+          { id: 'settings', label: 'Profile Settings', icon: 'settings' },
+        ]}
+      />
 
       <main className="panel-main">
         <div className="panel-mobile-bar">
