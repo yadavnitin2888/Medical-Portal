@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE_URL, DEMO_CREDENTIALS } from '../utils/api';
+import AuthLayout from '../components/AuthLayout';
 import '../css/Auth.css';
 
 const LoginDoctor = () => {
@@ -60,13 +61,8 @@ const LoginDoctor = () => {
   };
 
   return (
-    <div className="auth-page">
-      <Link to="/" className="auth-back-link">
-        &larr; Back to Medical Portal Home
-      </Link>
-
-      <div className="auth-card">
-        <span className="auth-badge doctor">Doctor Portal</span>
+    <AuthLayout role="doctor">
+      <span className="auth-badge doctor">Doctor Portal</span>
         <h2 className="auth-title">Doctor Sign In</h2>
         <p className="auth-subtitle">
           Access your clinical dashboard, medical PDFs, and linked patients.
@@ -125,8 +121,7 @@ const LoginDoctor = () => {
         <p className="auth-footer-link">
           Don&apos;t have an account? <Link to="/doctor/signup">Create Doctor Account</Link>
         </p>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

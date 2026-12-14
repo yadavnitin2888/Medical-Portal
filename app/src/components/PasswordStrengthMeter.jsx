@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 
 const RULES = [
   { label: '8+ characters', test: (pw) => pw.length >= 8 },
@@ -41,6 +41,10 @@ const PasswordStrengthMeter = ({ password }) => {
       </div>
     </div>
   );
+};
+
+PasswordStrengthMeter.propTypes = {
+  password: PropTypes.string,
 };
 
 export default PasswordStrengthMeter;

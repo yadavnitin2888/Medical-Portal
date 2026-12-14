@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 
 const ProfileSettings = ({ role, profile, onSave, saving }) => {
   const [form, setForm] = useState({
@@ -225,6 +226,13 @@ const ProfileSettings = ({ role, profile, onSave, saving }) => {
       </form>
     </section>
   );
+};
+
+ProfileSettings.propTypes = {
+  role: PropTypes.string.isRequired,
+  profile: PropTypes.object,
+  onSave: PropTypes.func.isRequired,
+  saving: PropTypes.bool,
 };
 
 export default ProfileSettings;

@@ -1,26 +1,68 @@
 :root {
-  --bg-page: #f8fafc;
+  /* Core Surfaces — Warm Alabaster & Deep Obsidian */
+  --bg-page: #f7f6f2;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --brand-primary: #0f766e;
-  --brand-primary-hover: #0d5e58;
-  --brand-secondary: #0284c7;
-  --brand-secondary-hover: #0369a1;
-  --brand-soft: #ccfbf1;
+  --bg-surface-tinted: #f1efe9;
+  --bg-subtle: #eceae3;
+  --bg-obsidian: #070b14;
+  --bg-obsidian-elevated: #0e1526;
+  --bg-obsidian-card: #121b30;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Ink & Text */
+  --text-primary: #090d16;
+  --text-secondary: #434d5e;
+  --text-muted: #687385;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #9aa5b8;
+
+  /* Brand Palette — Clinical Emerald, Sapphire & Champagne Gold */
+  --brand-primary: #0d6e66;
+  --brand-primary-hover: #09544e;
+  --brand-emerald: #14b8a6;
+  --brand-emerald-bright: #5eead4;
+  --brand-secondary: #0369a1;
+  --brand-secondary-hover: #075985;
+  --brand-sky: #38bdf8;
+  --brand-soft: #d5f5ef;
   --brand-blue-soft: #e0f2fe;
-  --border-color: #e2e8f0;
+  --brand-amber: #b45309;
+  --brand-amber-soft: #fef3c7;
+  --brand-gold: #c6a477;
+  --brand-gold-soft: rgba(198, 164, 119, 0.16);
+
+  /* Architectural Borders & Hairlines */
+  --border-color: rgba(9, 13, 22, 0.08);
+  --border-strong: rgba(9, 13, 22, 0.15);
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --border-dark-strong: rgba(255, 255, 255, 0.18);
+
+  /* Semantic */
   --danger: #dc2626;
   --danger-hover: #b91c1c;
-  --success: #16a34a;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.08);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --success: #15803d;
+
+  /* Elevation & Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(7, 11, 20, 0.04);
+  --shadow-sm: 0 2px 10px rgba(7, 11, 20, 0.04), 0 1px 2px rgba(7, 11, 20, 0.03);
+  --shadow-md: 0 14px 36px -10px rgba(7, 11, 20, 0.09), 0 4px 12px rgba(7, 11, 20, 0.04);
+  --shadow-lg: 0 28px 70px -16px rgba(7, 11, 20, 0.16), 0 8px 24px rgba(7, 11, 20, 0.06);
+  --shadow-glow-teal: 0 16px 36px -10px rgba(13, 110, 102, 0.42);
+  --shadow-glow-blue: 0 16px 36px -10px rgba(3, 105, 161, 0.38);
+
+  /* Radii & Motion */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -31,21 +73,30 @@
 
 html {
   scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(13, 110, 102, 0.18);
+  color: var(--text-primary);
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: var(--font-display);
   margin-top: 0;
   color: var(--text-primary);
+  letter-spacing: -0.03em;
 }
 
 a {
@@ -54,4 +105,33 @@ a {
 
 button {
   font-family: inherit;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 90ms; }
+.reveal-delay-2 { transition-delay: 180ms; }
+.reveal-delay-3 { transition-delay: 270ms; }
+.reveal-delay-4 { transition-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

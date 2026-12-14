@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL, DEMO_CREDENTIALS } from '../utils/api';
+import AuthLayout from '../components/AuthLayout';
 import '../css/Auth.css';
 
 const AdminLogin = () => {
@@ -54,11 +55,8 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="auth-page">
-      <Link to="/" className="auth-back-link">&larr; Back to Medical Portal Home</Link>
-
-      <div className="auth-card">
-        <span className="auth-badge doctor">Super Admin</span>
+    <AuthLayout role="admin">
+      <span className="auth-badge doctor">Super Admin</span>
         <h2 className="auth-title">Admin Sign In</h2>
         <p className="auth-subtitle">
           Verify doctors, monitor platform activity, and inspect security audit logs.
@@ -91,8 +89,7 @@ const AdminLogin = () => {
             <div>Password: <code>{DEMO_CREDENTIALS.admin.password}</code></div>
           </div>
         </div>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

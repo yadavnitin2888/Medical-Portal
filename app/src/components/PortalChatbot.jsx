@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 import '../css/Chatbot.css';
 
 const SUGGESTIONS_BY_ROLE = {
@@ -115,7 +116,7 @@ const PortalChatbot = ({ role, userName, context = {}, actions = {} }) => {
     if (!voiceEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
-      const clean = text.replace(/[•🎤🔊🔇🎙️]/g, '').replace(/\s+/g, ' ').trim();
+      const clean = text.replace(/(?:•|🎤|🔊|🔇|🎙️)/gu, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(clean);
       const voice = selectedVoice || pickClearFemaleVoice(window.speechSynthesis.getVoices());
       if (voice) {
@@ -524,6 +525,13 @@ const PortalChatbot = ({ role, userName, context = {}, actions = {} }) => {
       </button>
     </div>
   );
+};
+
+PortalChatbot.propTypes = {
+  role: PropTypes.string.isRequired,
+  userName: PropTypes.string,
+  context: PropTypes.object,
+  actions: PropTypes.object,
 };
 
 export default PortalChatbot;

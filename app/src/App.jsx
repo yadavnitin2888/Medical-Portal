@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import SignupPatient from './patients/SignupPatient';
 import LoginPatient from './patients/LoginPatient';
@@ -21,6 +21,10 @@ const PublicOnlyRoute = ({ children }) => {
     return <Navigate to="/admin/dashboard" replace />;
   }
   return children;
+};
+
+PublicOnlyRoute.propTypes = {
+  children: PropTypes.node.isRequired,
 };
 
 const App = () => {
