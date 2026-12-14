@@ -361,6 +361,63 @@
   text-decoration: underline;
 }
 
+/* Password Strength Meter */
+.pw-meter {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pw-meter-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.pw-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.pw-meter-fill.weak { background: #dc2626; }
+.pw-meter-fill.fair { background: #d97706; }
+.pw-meter-fill.strong { background: #16a34a; }
+
+.pw-meter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.pw-rules-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pw-rule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.pw-rule-chip.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
 @media (max-width: 900px) {
   .auth-split-page {
     grid-template-columns: 1fr;

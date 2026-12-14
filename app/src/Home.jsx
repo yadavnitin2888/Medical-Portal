@@ -215,9 +215,9 @@ const Home = () => {
           </Link>
 
           <nav className="nav-links" aria-label="Primary navigation">
-            <a href="#suite">Clinical Suite</a>
+            <a href="#suite">Care Hub</a>
             <a href="#features">Capabilities</a>
-            <a href="#workflow">Architecture</a>
+            <a href="#workflow">How It Works</a>
             <a href="#specialties">Portals</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -254,9 +254,9 @@ const Home = () => {
 
         {menuOpen && (
           <div className="mobile-drawer">
-            <a href="#suite" onClick={() => setMenuOpen(false)}>Clinical Suite</a>
+            <a href="#suite" onClick={() => setMenuOpen(false)}>Care Hub</a>
             <a href="#features" onClick={() => setMenuOpen(false)}>Capabilities</a>
-            <a href="#workflow" onClick={() => setMenuOpen(false)}>Architecture</a>
+            <a href="#workflow" onClick={() => setMenuOpen(false)}>How It Works</a>
             <a href="#specialties" onClick={() => setMenuOpen(false)}>Portals</a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
             <div className="mobile-drawer-actions">
@@ -274,14 +274,28 @@ const Home = () => {
       {/* Oversized Luxury Obsidian Hero Section */}
       <section className="hero-section">
         <div className="hero-editorial-bg" aria-hidden="true">
-          <img
-            src="/hero-editorial.jpg"
-            alt=""
-            className="hero-editorial-img"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
+          <svg
+            className="hero-ecg-backdrop"
+            viewBox="0 0 1440 520"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 290 H320 L355 290 L380 235 L408 355 L442 150 L476 385 L506 255 L532 290 H860 L895 290 L920 245 L948 345 L982 175 L1016 365 L1046 260 L1072 290 H1440"
+              stroke="url(#ecgGrad)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <defs>
+              <linearGradient id="ecgGrad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="rgba(20,184,166,0.04)" />
+                <stop offset="35%" stopColor="rgba(94,234,212,0.45)" />
+                <stop offset="70%" stopColor="rgba(56,189,248,0.4)" />
+                <stop offset="100%" stopColor="rgba(20,184,166,0.04)" />
+              </linearGradient>
+            </defs>
+          </svg>
           <div className="hero-editorial-scrim" />
         </div>
         <div className="hero-bg-grid" aria-hidden="true" />
@@ -302,9 +316,9 @@ const Home = () => {
             </h1>
 
             <p className="hero-description">
-              An architectural clinical platform crafted for medical teams and patients—coordinate
-              rosters, schedule consultations, issue structured digital prescriptions, track vitals,
-              and exchange encrypted medical PDFs with zero friction.
+              A unified digital medical portal built for doctors, patients, and care teams—manage
+              linked patient rosters, book appointments, issue digital prescriptions, track vitals,
+              and share encrypted lab PDFs securely.
             </p>
 
             <div className="hero-cta-group">
@@ -436,62 +450,97 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Editorial Clinical Suite Showcase */}
+      {/* Doctor–Patient Care Hub Visual Showcase */}
       <section id="suite" className="suite-section">
         <div className="section-container suite-grid">
           <div className="suite-media-col reveal">
-            <div className="suite-image-frame">
-              <img
-                src="/clinical-suite.jpg"
-                alt="Modern luxury clinical consultation suite"
-                className="suite-image"
-              />
-              <div className="suite-overlay-card">
-                <span className="overlay-eyebrow">CLINICAL STANDARD</span>
-                <strong>Designed for Calm, High-Trust Care</strong>
-                <p>Every screen eliminates visual noise so clinicians focus on patients.</p>
+            <div className="medical-dossier-card">
+              <div className="dossier-header">
+                <div className="dossier-doc-info">
+                  <div className="dossier-avatar">AS</div>
+                  <div>
+                    <strong>Dr. Aarav Sharma, MD</strong>
+                    <span>Cardiology &amp; Internal Medicine</span>
+                  </div>
+                </div>
+                <span className="dossier-status">Linked Care Team</span>
+              </div>
+
+              <div className="dossier-ecg-box">
+                <div className="dossier-ecg-meta">
+                  <span>Patient Telemetry · Neha Verma</span>
+                  <span className="ecg-bpm">72 BPM · Sinus</span>
+                </div>
+                <svg viewBox="0 0 420 72" className="dossier-ecg-svg" fill="none">
+                  <path
+                    d="M0 40 H85 L100 40 L110 24 L120 56 L132 10 L144 62 L154 32 L164 40 H260 L275 40 L285 26 L295 52 L307 14 L319 58 L329 34 L339 40 H420"
+                    stroke="#14b8a6"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <div className="dossier-rx-grid">
+                <div className="dossier-subcard">
+                  <span className="subcard-tag">ACTIVE PRESCRIPTION</span>
+                  <strong>Amoxicillin 500 mg</strong>
+                  <small>2x Daily · 7 Days · Digitally Signed</small>
+                </div>
+                <div className="dossier-subcard">
+                  <span className="subcard-tag">LAB REPORT (PDF)</span>
+                  <strong>Cardiology_Panel_2026.pdf</strong>
+                  <small>Cloudinary Encrypted · Verified</small>
+                </div>
+              </div>
+
+              <div className="dossier-footer-bar">
+                <span>Next Consultation: Tomorrow, 10:30 AM</span>
+                <span className="dossier-pill">Synced</span>
               </div>
             </div>
+
             <div className="suite-floating-stat">
-              <strong>99.98%</strong>
-              <span>Encrypted Availability</span>
+              <strong>24 / 7</strong>
+              <span>Medical Record Access</span>
             </div>
           </div>
 
           <div className="suite-copy-col reveal reveal-delay-1">
-            <span className="section-eyebrow">The Digital Clinical Suite</span>
+            <span className="section-eyebrow">Doctor–Patient Care Hub</span>
             <h2 className="section-title">
-              Where <em className="serif-accent">Architectural</em> Calm Meets Clinical Speed
+              Where <em className="serif-accent">Doctors</em> &amp; Patients Stay Connected
             </h2>
             <p className="suite-lead">
-              Traditional healthcare portals feel cluttered and fragmented. MedPortal unifies
-              physician rosters, patient bookings, structured prescriptions, and diagnostic PDFs
-              into one cohesive, luxury-grade workspace.
+              Traditional medical records are scattered across paper files and disconnected tools.
+              MedPortal brings doctor–patient rosters, appointment scheduling, digital
+              prescriptions, vitals history, and Cloudinary-hosted lab PDFs into one unified portal.
             </p>
 
             <div className="suite-stat-list">
               <div className="suite-stat-row">
                 <span className="stat-index">01</span>
                 <div>
-                  <strong>Role-Isolated Precision</strong>
-                  <p>Dedicated interfaces for Doctors, Patients, and Administrators with strict JWT boundaries.</p>
+                  <strong>Role-Isolated Medical Access</strong>
+                  <p>Dedicated portals for Doctors, Patients, and Admins protected by JWT authentication.</p>
                 </div>
               </div>
               <div className="suite-stat-row">
                 <span className="stat-index">02</span>
                 <div>
-                  <strong>Instant Interactive Demos</strong>
-                  <p>Explore every workflow—from Rx creation to audit logs—with one-click demo access.</p>
+                  <strong>Instant Interactive Medical Demo</strong>
+                  <p>Test booking appointments, writing prescriptions, logging vitals, and uploading PDFs in one click.</p>
                 </div>
               </div>
             </div>
 
             <div className="suite-actions">
               <Link to="/doctor/signup" className="btn btn-primary-teal btn-lg">
-                Onboard Your Practice &rarr;
+                Register as Doctor &rarr;
               </Link>
               <Link to="/patient/signup" className="btn btn-outline-ink btn-lg">
-                Create Patient Profile
+                Register as Patient
               </Link>
             </div>
           </div>

@@ -388,12 +388,13 @@
   z-index: 0;
 }
 
-.hero-editorial-img {
+.hero-ecg-backdrop {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.32;
-  filter: saturate(1.1) contrast(1.06);
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .hero-editorial-scrim {
@@ -1005,60 +1006,156 @@
   position: relative;
 }
 
-.suite-image-frame {
+.medical-dossier-card {
   position: relative;
+  background: var(--bg-obsidian);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-xl);
-  overflow: hidden;
+  padding: 28px;
   box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-color);
-  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.suite-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dossier-doc-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dossier-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #14b8a6, #0369a1);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dossier-doc-info strong {
   display: block;
-  transition: transform 0.7s var(--ease-out-expo);
-}
-
-.suite-image-frame:hover .suite-image {
-  transform: scale(1.03);
-}
-
-.suite-overlay-card {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: rgba(7, 11, 20, 0.78);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 1rem;
   color: #ffffff;
 }
 
-.overlay-eyebrow {
+.dossier-doc-info span {
+  font-size: 0.8rem;
+  color: var(--text-on-dark-muted);
+}
+
+.dossier-status {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  color: var(--brand-emerald-bright);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.dossier-ecg-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.dossier-ecg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 8px;
+}
+
+.ecg-bpm {
+  font-family: var(--font-mono);
+  color: var(--brand-emerald-bright);
+  font-weight: 600;
+}
+
+.dossier-ecg-svg {
+  width: 100%;
+  height: 60px;
+  display: block;
+}
+
+.dossier-rx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dossier-subcard {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.subcard-tag {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: var(--brand-emerald-bright);
-  margin-bottom: 4px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--brand-gold);
+  margin-bottom: 6px;
 }
 
-.suite-overlay-card strong {
+.dossier-subcard strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 0.9rem;
+  color: #ffffff;
   margin-bottom: 4px;
+  overflow-wrap: anywhere;
 }
 
-.suite-overlay-card p {
-  margin: 0;
-  font-size: 0.82rem;
+.dossier-subcard small {
+  display: block;
+  font-size: 0.74rem;
   color: var(--text-on-dark-muted);
+}
+
+.dossier-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  font-size: 0.8rem;
+  color: #f8fafc;
+}
+
+.dossier-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand-emerald);
+  color: #070b14;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 .suite-floating-stat {

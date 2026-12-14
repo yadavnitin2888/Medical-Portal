@@ -595,7 +595,7 @@ const DoctorDetails = () => {
                 onClick={handleSaveChanges}
                 className="dash-btn primary-teal dash-save-btn"
               >
-                Save
+                Save Roster
               </button>
               {isDemo && (
                 <button
